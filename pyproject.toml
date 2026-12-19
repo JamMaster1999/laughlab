@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laughlab"
+dynamic = ["version"]
+description = "Remove a sitcom's studio laughter: fine-tune a crowd-separation model on the show, then add a laugh-free audio track to every episode."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["modal>=1.7"]
+keywords = ["laugh track", "sitcom", "source separation", "roformer", "modal", "plex"]
+
+[project.scripts]
+laughlab = "laughlab.__main__:main"
+
+[tool.setuptools]
+packages = ["laughlab"]
+
+[tool.setuptools.dynamic]
+version = {attr = "laughlab.__version__"}
+
+[tool.setuptools.package-data]
+laughlab = ["finetune.yaml"]

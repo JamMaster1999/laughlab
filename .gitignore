@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+# audio from `listen` and episodes: someone else's work, never part of the repo
+*.flac
+*.wav
+*.mka
+*.mkv
+*.ac3
+*.part
