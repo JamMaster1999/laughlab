@@ -5,13 +5,26 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "laughlab"
 dynamic = ["version"]
-description = "Remove a sitcom's studio laughter: fine-tune a crowd-separation model on the show, then add a laugh-free audio track to every episode."
+description = "Remove the laugh track from sitcoms: fine-tune an AI source-separation model on the show, then add a \"No laughs\" audio track to every episode."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["modal>=1.7"]
-keywords = ["laugh track", "sitcom", "source separation", "roformer", "modal", "plex"]
+keywords = ["laugh track", "remove laugh track", "laugh track remover", "no laugh track", "sitcom",
+            "audio source separation", "mel-roformer", "plex", "jellyfin", "mkv"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Homepage = "https://github.com/JamMaster1999/laughlab"
+Documentation = "https://github.com/JamMaster1999/laughlab/tree/main/docs"
+Issues = "https://github.com/JamMaster1999/laughlab/issues"
 
 [project.scripts]
 laughlab = "laughlab.__main__:main"

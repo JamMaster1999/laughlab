@@ -7,7 +7,7 @@ laugh and a voice overlap go to neither track: there the model's answer is the t
 import numpy as np
 
 FRAME_S = 0.1
-# Loudness limits count from the episode's average level: the 5.1 seasons, downmixed, sit 8 dB below the stereo ones.
+# Loudness limits count from the episode's average level, because a show's mix drifts over its run.
 LAUGH_MIN_DB = -12.0  # a frame of laughter is at least this loud...
 LAUGH_MARGIN_DB = 18.0  # ...and this much louder than everything else
 QUIET_CROWD_DB = -32.0  # below this the crowd counts as silent
