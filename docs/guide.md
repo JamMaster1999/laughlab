@@ -129,4 +129,4 @@ modal volume rm -r laughlab audio
 modal volume rm -r laughlab clean
 ```
 
-Keep the checkpoint you use, and `dataset` if you might train further. Keep the training audio, and any checkpoint trained on it, to yourself. The episodes are someone else's work.
+Keep the checkpoint you use, and `dataset` if you might train further.

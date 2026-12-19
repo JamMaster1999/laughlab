@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-laughlab removes the studio audience laughter from sitcom episodes. It adds a second audio track, "No laughs", to each episode file. Pick that track in Plex, Jellyfin or any player with an audio menu, and the show plays without its laugh track. The original audio stays untouched and stays the default.
+laughlab removes the studio audience laughter from sitcom episodes. It adds a second audio track, "No laughs", to each episode file. Pick that track in Plex, Jellyfin or any player with an audio menu, and the show plays without its laugh track. The original audio stays untouched as the default.
 
 Most laugh track removers detect the laughs and mute them. That also mutes every line spoken over a laugh, and sitcoms are full of those. laughlab splits the laughter from the voices with an AI source-separation model. It first fine-tunes that model on your show, so the dialogue under a laugh comes through clearly.
 
@@ -88,16 +88,6 @@ The published [Mel-Roformer Crowd](#credits) model already removes most laughter
 First, the published model runs over your training episodes. laughlab keeps only the clear-cut moments: laughter with nobody talking, and talking with no laughter. It cuts these from the original audio. Training mixes them at random volumes, which creates overlaps with a known right answer. You pick the final checkpoint by ear. After the first few rounds, the score barely moves while the sound still changes.
 
 [How it works](docs/how-it-works.md) explains this in more detail, with the results on our example show.
-
-## What leaves your machine
-
-| What | Where it goes | How long it stays |
-|---|---|---|
-| Each episode's first audio track | Your own Modal volume | Until you delete it |
-| Training audio, checkpoints, cleaned tracks | The same volume | Until you delete it |
-| Video, subtitles, other audio tracks | Nowhere | |
-
-Keep the training audio, and any model trained on it, to yourself. The episodes are someone else's work.
 
 ## Limits
 

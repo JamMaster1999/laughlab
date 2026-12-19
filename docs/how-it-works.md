@@ -25,18 +25,9 @@ Training mixes random stretches of laughter and talking at random volumes. Each 
 
 The first run starts from the published model. It trains on everything the labeling kept, including talking with no laugh at all. The model learns the show's voices and learns to leave clean dialogue alone.
 
-The second run, turned on with `--focus-overlaps`, starts from the first run's best checkpoint. Every example holds a laugh, and a laugh can be up to 13 dB louder than the voice under it. That is the case the first run still gets wrong.
+The second run, turned on with `--focus-overlaps`, starts from the first run's best checkpoint. Every example holds a laugh, and a laugh can be up to 13 dB louder than the voice under it.
 
-Here are the scores on our example show, the first eight seasons of *Two and a Half Men*. The score is SDR in dB: how close the model's output comes to the known answer. Higher is better.
-
-| Model | Score | How it sounded |
-|---|---|---|
-| Published Mel-Roformer Crowd | 15.3 | Most laughs gone; voices under a laugh muddy |
-| First run, after 60 steps | 21.0 | |
-| First run, round 15 | 21.9 | Clearly better; some lines over a laugh still muddy |
-| First run, round 26 | 22.0 | No better than round 15 |
-| Second run, early rounds | 22.1 | The worst line in our test minute came out clear |
-| Second run, round 29 | 22.3 | A little better again; the one we kept |
+On our example show, the first eight seasons of *Two and a Half Men*, the first run made the biggest difference. Within 15 rounds its score on the test mixes rose from 15.3 to 21.9 dB, and lines over a laugh sounded clearly better. The second run reached 22.3 dB and cleared up the worst line in our test minute.
 
 ## Why you pick the checkpoint by ear
 
@@ -44,4 +35,4 @@ After the first few rounds, the score rises by about a tenth of a dB a round. Th
 
 ## The track laughlab adds
 
-The cleaned audio becomes a stereo AC3 track at 48 kHz and 224 kb/s. Every TV and soundbar plays AC3 without converting it. mkvmerge writes the track into the episode, interleaved with the video, so players read both together. The track starts at the same moment as the episode's own audio. The original track stays first and stays the default.
+The cleaned audio becomes a stereo AC3 track at 48 kHz and 224 kb/s. Every TV and soundbar plays AC3 without converting it. mkvmerge writes the track into the episode, interleaved with the video, so players read both together. The track starts at the same moment as the episode's own audio. The original track stays first, as the default.
